@@ -4,19 +4,31 @@ Ich betreibe ein Homelab und beschäftige mich mit Self-Hosting, Heimautomatisie
 
 ## Mein Homelab
 
-Mein Server ist ein Fujitsu Futro S9010n mit Pentium Silver J5040 und 16 GB RAM. Darauf läuft Proxmox VE mit folgenden LXCs und VMs:
+Alles läuft auf einem einzigen, stromsparenden Mini-PC – einem **Fujitsu Futro S9010n** mit Intel Pentium Silver J5040 (4 Kerne) und 16 GB RAM. Als Virtualisierungsplattform kommt **Proxmox VE** zum Einsatz.
 
-- **Home Assistant OS** (`haos18.4`) für die Heimautomatisierung
-- **Node64/Monitor64** (`node64-docker`) für Monitoring und Netzwerkübersicht
-- **Paperless-ngx** (`paperless-ngx`) als Dokumentenarchiv
-- **Jellyfin** (`jellyfin`) als Medienserver
-- **MeTube** (`metube`) zum Herunterladen von Videos
-- **Wallos** (`wallos`) zum Verwalten von Abonnements
-- **Silo** (`silo-docker`) als Media-Streaming-Server für Filme und Serien mit Hardware-Transcoding und Jellyfin-kompatibler API
-- **Hugo** (`hugo-web`)
-- **Yuvomi** (`yuvomi`) als Familien- und Haushaltsplaner für Kalender, Aufgaben, Einkaufslisten, Essensplanung und mehr
-- **Mealie** (`mealie`) als Rezeptverwaltung
-- **Scrob** (`scrob-docker`) als Media-Tracker für Watch-History, Bewertungen und Watchlists, synchronisiert mit dem Medienserver
+Das Konzept dahinter:
+
+- **Ein Dienst pro Container:** Fast alles läuft in eigenen LXC-Containern, damit Dienste sauber voneinander getrennt sind und sich einzeln sichern, aktualisieren und neu starten lassen. Nur Home Assistant läuft als eigene VM mit Home Assistant OS.
+- **Docker, wo es sinnvoll ist:** Einige Dienste laufen als Docker-Container innerhalb ihres LXC, wenn das die einfachste Betriebsart ist.
+- **Getrennter Speicher:** System und Container liegen auf SSDs, große Mediendaten auf einer separaten Festplatte. Backups landen zusätzlich auf einem externen Ziel.
+- **Zugriff nur über Reverse Proxy:** Dienste sind von außen ausschließlich über einen Reverse Proxy mit HTTPS erreichbar, Verwaltungsoberflächen bleiben aufs Heimnetz beschränkt.
+- **Monitoring inklusive:** Node64/Monitor64 behält Server, Dienste und Netzwerk im Blick.
+
+### Die Dienste im Überblick
+
+| Dienst | Typ | Zweck |
+| --- | --- | --- |
+| Home Assistant OS | VM | Heimautomatisierung |
+| Node64/Monitor64 | LXC + Docker | Monitoring und Netzwerkübersicht |
+| Paperless-ngx | LXC | Dokumentenarchiv mit OCR |
+| Jellyfin | LXC | Medienserver |
+| Silo | LXC + Docker | Media-Streaming für Filme und Serien mit Hardware-Transcoding und Jellyfin-kompatibler API |
+| MeTube | LXC | Videos herunterladen |
+| Scrob | LXC + Docker | Media-Tracker für Watch-History, Bewertungen und Watchlists, synchronisiert mit dem Medienserver |
+| Yuvomi | LXC | Familien- und Haushaltsplaner für Kalender, Aufgaben, Einkaufslisten, Essensplanung und mehr |
+| Mealie | LXC | Rezeptverwaltung |
+| Wallos | LXC | Abonnements verwalten |
+| Hugo | LXC | Statische Website |
 
 ## Projekte, in denen ich aktiv bin
 
