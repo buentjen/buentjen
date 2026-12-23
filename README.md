@@ -6,7 +6,7 @@ Ich betreibe ein Homelab und beschäftige mich mit Self-Hosting, Heimautomatisie
 
 Mein Server ist ein Fujitsu Futro S9010n mit Pentium Silver J5040 und 16 GB RAM. Darauf läuft Proxmox VE mit folgenden LXCs und VMs:
 
-- **Home Assistant OS** (`haos18.2`) für die Heimautomatisierung
+- **Home Assistant OS** (`haos18.4`) für die Heimautomatisierung
 - **Node64/Monitor64** (`node64-docker`) für Monitoring und Netzwerkübersicht
 - **Paperless-ngx** (`paperless-ngx`) als Dokumentenarchiv
 - **Jellyfin** (`jellyfin`) als Medienserver
