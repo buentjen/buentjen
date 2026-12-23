@@ -19,7 +19,7 @@ Das Konzept dahinter:
 | Dienst | Typ | Zweck |
 | --- | --- | --- |
 | Home Assistant OS | VM | Heimautomatisierung |
-| Node64/Monitor64 | LXC + Docker | Monitoring und Netzwerkübersicht |
+| Node64 / Monitor64 | LXC + Docker | Monitoring und Netzwerkübersicht |
 | Paperless-ngx | LXC | Dokumentenarchiv mit OCR |
 | Jellyfin | LXC | Medienserver |
 | Silo | LXC + Docker | Media-Streaming für Filme und Serien mit Hardware-Transcoding und Jellyfin-kompatibler API |
@@ -29,6 +29,15 @@ Das Konzept dahinter:
 | Mealie | LXC | Rezeptverwaltung |
 | Wallos | LXC | Abonnements verwalten |
 | Hugo | LXC | Statische Website |
+
+## Meine Schwerpunkte
+
+- Saubere Trennung von Diensten, Daten und Zugriffsrechten
+- Betrieb mit wenig Energieverbrauch
+- Automatisierung und zentrale Heimsteuerung
+- Monitoring mit belastbaren Logs und Warnungen
+- Regelmäßige Backups mit zusätzlichen externen Sicherungen
+- HTTPS-Zugriff über einen Reverse Proxy und eingeschränkte Verwaltungszugriffe
 
 ## Projekte, in denen ich aktiv bin
 
